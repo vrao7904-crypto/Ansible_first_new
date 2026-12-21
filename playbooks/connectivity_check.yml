@@ -1,1 +1,11 @@
-AWS_server01 ansible_host=16.176.201.0
+---
+-name: Check uptime
+hosts: all
+become: false
+ 
+tasks:
+   -name: check server uptime
+    ansible.builtin.command: uptime
+   -name: Display message
+    ansible.builtin.debug:
+      msg: Task completed
