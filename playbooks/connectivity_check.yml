@@ -1,11 +1,10 @@
+
 ---
--name: Check uptime
-hosts: all
-become: false
- 
-tasks:
-   -name: check server uptime
-    ansible.builtin.command: uptime
-   -name: Display message
-    ansible.builtin.debug:
-      msg: Task completed
+- name: Check server connectivity
+  hosts: all
+  gather_facts: no
+
+  tasks:
+    - name: Ping remote servers
+      ansible.builtin.ping:
+      
