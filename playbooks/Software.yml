@@ -1,0 +1,16 @@
+---
+- name: Check software installation
+  hosts: all
+  become: false
+  gather_facts: false
+ 
+  tasks:
+    - name: Check if Nginx is installed
+      ansible.builtin.command: rpm -q nginx
+      register: output
+      changed_when: false
+      failed_when: false
+ 
+    - name: Display installation status
+      ansible.builtin.debug:
+        msg: "{{ 'Nginx is installed' if output.rc == 0 else 'Nginx is not installed' }}"
